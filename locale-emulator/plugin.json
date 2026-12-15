@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "locale-emulator",
+  "name": "Locale Emulator 转区启动",
+  "version": "0.1.0",
+  "description": "通过 Locale Emulator（LEProc）以日语/指定区域环境拉起游戏进程",
+  "capabilities": {
+    "launchers": [
+      {
+        "id": "le_run",
+        "label": "使用 Locale Emulator 启动",
+        "description": "通过 LEProc 模拟日语/指定区域环境运行游戏",
+        "layer": "env",
+        "executable": "{{config.le_proc_path}}",
+        "args": [
+          {
+            "when_set": "config.profile_guid",
+            "values": ["-runas", "{{config.profile_guid}}"]
+          },
+          "{{target_exe}}",
+          "{{target_args}}"
+        ],
+        "cwd": "exe_dir",
+        "supported_exts": ["exe"],
+        "require_game_exe": true,
+        "required_config": ["le_proc_path"],
+        "monitor": {
+          "mode": "version_dir",
+          "start_timeout_secs": 45
+        }
+      }
+    ]
+  },
+  "settings_schema": [
+    {
+      "key": "le_proc_path",
+      "label": "LEProc.exe 路径",
+      "type": "file",
+      "default": "",
+      "placeholder": "请选择 Locale Emulator 安装目录下的 LEProc.exe",
+      "file_filters": ["exe"]
+    },
+    {
+      "key": "profile_guid",
+      "label": "Profile GUID（可选）",
+      "type": "text",
+      "default": "",
+      "placeholder": "留空使用 LE 默认日区配置；或填写 LEConfig.xml 中的 Guid"
+    }
+  ]
+}
