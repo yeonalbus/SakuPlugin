@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "mtool-launcher",
+  "name": "MTool 启动器",
+  "version": "0.1.0",
+  "description": "通过 MTool 拉起游戏启动项（直连传参计时），或仅打开 MTool 主页由其手动启动",
+  "capabilities": {
+    "launchers": [
+      {
+        "id": "mtool_direct",
+        "label": "通过 MTool 启动游戏",
+        "description": "直接将当前版本启动项传给 MTool 拉起并计时",
+        "layer": "hook",
+        "executable": "{{config.mtool_path}}",
+        "args": ["{{exe}}"],
+        "cwd": "tool_dir",
+        "supported_exts": ["exe"],
+        "require_game_exe": true,
+        "required_config": ["mtool_path"],
+        "monitor": {
+          "mode": "version_dir",
+          "start_timeout_secs": 120
+        }
+      },
+      {
+        "id": "mtool_manual",
+        "label": "仅打开 MTool 主页",
+        "description": "只拉起 MTool 主界面（避免部分游戏退出后被 CLI 参数自动重启），不计游玩时长",
+        "layer": "standalone",
+        "executable": "{{config.mtool_path}}",
+        "args": [],
+        "cwd": "tool_dir",
+        "supported_exts": [],
+        "require_game_exe": false,
+        "required_config": ["mtool_path"],
+        "monitor": {
+          "mode": "none"
+        }
+      }
+    ]
+  },
+  "settings_schema": [
+    {
+      "key": "mtool_path",
+      "label": "MTool.exe 路径",
+      "type": "file",
+      "default": "",
+      "placeholder": "请选择 MTool 安装目录下的 MTool.exe",
+      "file_filters": ["exe"]
+    }
+  ]
+}
