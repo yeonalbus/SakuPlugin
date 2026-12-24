@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "engine-save-detector",
+  "name": "通用引擎存档探测",
+  "version": "1.0.0",
+  "description": "通过静态扫描游戏目录的引擎指纹（Unity / UE / Electron / TyranoBuilder / RPG Maker / Ren'Py / Godot / AliceSoft 等）推断外部存档路径或识别本体存档。",
+  "capabilities": {
+    "save_detectors": [
+      {
+        "id": "engine-fingerprint",
+        "label": "通用引擎指纹推断",
+        "description": "只读静态解析 app.info / package.json / 引擎特征文件，与游玩监听交叉验证。",
+        "entry": {
+          "script": "detect.py",
+          "args": []
+        }
+      }
+    ]
+  }
+}
