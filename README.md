@@ -19,6 +19,7 @@ SakuGame 原生仅内置 Steam 数据源，如需接入其他平台数据源或�
 
 - **locale-emulator**：Locale Emulator 转区启动器联动
 - **mtool-launcher**：MTool 启动器联动
+- **engine-save-detector**：通过引擎指纹探测用户目录存档位置
 
 ## 社区第三方插件（由第三方作者独立维护，按需自取）
 
